@@ -1,0 +1,11 @@
+{
+    "header": "Questions we hear a lot",
+    "intro": "If yours is not here, ask it in the estimate form.",
+    "questions": [
+        { "question": "How long does it take to paint a house?", "answer": "It depends on size, condition and weather. Prep often takes longer than painting. Your written estimate includes an expected start date and number of working days." },
+        { "question": "Can you paint during the rainy season?", "answer": "Yes, with some flexibility. Exterior surfaces have to be dry, so we watch the forecast and move days when we need to. Interior work carries on as normal." },
+        { "question": "My house was built before 1978. Does that matter?", "answer": "It can. Older homes may have lead paint, and federal rules set out how paid contractors must handle work that disturbs it. Tell us the year your house was built and we will talk through testing and safe work practices before anything is sanded." },
+        { "question": "Do I need to be home while you work?", "answer": "Usually not. We agree on access, pets and parking before we start, and you can reach us during the day." },
+        { "question": "Can you help me choose colors?", "answer": "Yes. Start with the schemes at the top of this page, then we put sample patches on your walls so you can see them in morning and afternoon light." }
+    ]
+}

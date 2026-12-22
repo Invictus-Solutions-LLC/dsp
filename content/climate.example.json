@@ -1,0 +1,12 @@
+{
+    "header": "What Oʻahu does to paint",
+    "intro": "A house in Kailua and a house in ʻEwa wear differently. We look at how yours is weathering before we choose a coating.",
+    "effectLabel": "What it does",
+    "responseLabel": "What we do",
+    "conditions": [
+        { "name": "Salt air", "effect": "Leaves a film that stops paint bonding, and rusts nail heads and railings until they bleed through.", "response": "Rinse the salt off first, then treat rust and prime bare metal before the finish coat." },
+        { "name": "Strong sun", "effect": "Fades deep colors and turns the surface chalky, usually on the south and west walls first.", "response": "Remove the chalk, then use exterior coatings and colors rated to hold up in full sun." },
+        { "name": "Windward rain", "effect": "Feeds mildew and pushes moisture behind the paint, which blisters and peels.", "response": "Treat the mildew, let the siding dry fully and seal the gaps where water gets in." },
+        { "name": "Termites and rot", "effect": "Hide under sound-looking paint, especially in eaves, sills and window trim.", "response": "Probe the wood while we prep and show you anything that needs repair before we cover it." }
+    ]
+}

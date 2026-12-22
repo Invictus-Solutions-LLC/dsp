@@ -1,0 +1,12 @@
+{
+    "header": "What we paint",
+    "intro": "One room, a whole house or a building you manage. Every job starts with the same careful prep.",
+    "services": [
+        { "name": "Exterior painting", "text": "Siding, eaves, fascia, trim and doors. Washed, scraped, primed and coated for sun and salt.", "color": "#7DAEDB", "colorName": "Channel blue", "icon": "exterior" },
+        { "name": "Interior painting", "text": "Walls, ceilings, doors and baseboards, with floors and furniture covered while we work.", "color": "#F2D27A", "colorName": "Soft yellow", "icon": "interior" },
+        { "name": "Cabinets and trim", "text": "Kitchen and bath cabinets, built-ins and millwork, sanded and finished for daily use.", "color": "#6FB3A8", "colorName": "Reef green", "icon": "cabinet" },
+        { "name": "Lānai, decks and fences", "text": "Stain or solid color for railings, decking, gates and fences that sit out in the weather.", "color": "#C98A5B", "colorName": "Koa stain", "icon": "deck" },
+        { "name": "Repairs and prep", "text": "Drywall patches, caulking, mildew treatment and spot priming, before any color goes on.", "color": "#D8C7A8", "colorName": "Warm sand", "icon": "prep" },
+        { "name": "Commercial and rentals", "text": "Shops, offices, condo units and turnovers, scheduled around tenants and opening hours.", "color": "#E58A73", "colorName": "Papaya", "icon": "commercial" }
+    ]
+}

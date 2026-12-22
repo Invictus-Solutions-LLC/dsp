@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Light is the default a no-JS visitor gets; the theme script resolves
+       <html> to an explicit `light` or `dark` class before first paint. Every
+       text pair is checked against WCAG AA in e2e/accessibility.spec.ts. */
+    :root,
+    :root.light {
+        --color-bg: 241 245 250;
+        --color-surface: 255 255 255;
+        --color-line: 203 216 230;
+        --color-field: 111 133 156;      /* input borders, 3:1 on surface */
+        --color-fg: 15 39 71;
+        --color-muted: 70 93 121;
+        --color-link: 22 89 166;
+        --color-danger: 168 40 28;
+        --color-action: 27 95 174;
+        --color-action-ink: 255 255 255;
+        --color-band: 18 58 107;
+        --color-band-fg: 241 246 252;
+        --color-band-muted: 185 205 228;
+        --color-band-line: 58 95 143;
+        --color-chip: 255 255 255;
+        --color-chip-fg: 15 39 71;
+        --color-chip-muted: 70 93 121;
+
+        /* The hero illustration: mid-morning. */
+        --scene-sky-top: #9fcdee;
+        --scene-sky-low: #eaf4fb;
+        --scene-sun: #fff3c4;
+        --scene-ridge-far: #a3c0da;
+        --scene-ridge-near: #6b93b8;
+        --scene-ridge-fold: #527ba2;
+        --scene-lawn: #7fae62;
+        --scene-lawn-near: #6b9a50;
+        --scene-leaf: #2f6b4b;
+        --scene-leaf-dark: #22543a;
+        --scene-roof: #6a6f70;
+        --scene-roof-line: #565b5c;
+        --scene-glass: #4c6f7c;
+        --scene-glass-line: #a6c3c9;
+        --scene-shade: rgb(15 39 71 / 0.26);
+
+        /* The opening: a wall and the paint going onto it. */
+        --intro-wall: #eef4fb;
+        --intro-paint: #1b5fae;
+        --shadow-card: 0 1px 2px rgb(15 39 71 / 0.08), 0 8px 20px rgb(15 39 71 / 0.07);
+        color-scheme: light;
+    }
+
+    :root.dark {
+        --color-bg: 10 23 40;
+        --color-surface: 18 35 58;
+        --color-line: 38 60 88;
+        --color-field: 107 133 163;
+        --color-fg: 233 241 250;
+        --color-muted: 163 183 206;
+        --color-link: 140 192 245;
+        --color-danger: 255 180 168;
+        --color-action: 140 192 245;
+        --color-action-ink: 10 29 53;
+        --color-band: 18 48 90;
+        --color-band-fg: 241 246 252;
+        --color-band-muted: 178 200 225;
+        --color-band-line: 52 84 128;
+        --color-chip: 240 244 249;
+        --color-chip-fg: 15 39 71;
+        --color-chip-muted: 70 93 121;
+
+        /* Same house, just after sunset with the lights on. */
+        --scene-sky-top: #152c52;
+        --scene-sky-low: #d98a6a;
+        --scene-sun: #ffe0a8;
+        --scene-ridge-far: #40587a;
+        --scene-ridge-near: #263f61;
+        --scene-ridge-fold: #1c3150;
+        --scene-lawn: #2f5238;
+        --scene-lawn-near: #26452f;
+        --scene-leaf: #173b2a;
+        --scene-leaf-dark: #10291e;
+        --scene-roof: #3f484b;
+        --scene-roof-line: #333b3e;
+        --scene-glass: #ffd98a;
+        --scene-glass-line: #b98b45;
+        --scene-shade: rgb(10 24 34 / 0.38);
+
+        --intro-wall: #0a1728;
+        --intro-paint: #5c9fe3;
+        --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px rgb(0 0 0 / 0.28);
+        color-scheme: dark;
+    }
+
+    /* The base colour lives on html/body so it fills the whole screen,
+       including mobile Safari's toolbar area and the safe zones. */
+    html,
+    body {
+        @apply bg-bg text-fg;
+        min-height: 100dvh;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        /* Anchor targets land clear of the sticky header. */
+        scroll-padding-top: 5rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display;
+        text-wrap: balance;
+    }
+
+    /* Avoids a last line of one short word. */
+    p {
+        text-wrap: pretty;
+    }
+
+    /* Scoped to `.js` so a visitor without JavaScript gets the content outright
+       rather than sections waiting for a script that never runs. */
+    .js .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.5s cubic-bezier(.2, .7, .3, 1),
+                    transform 0.5s cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .js .reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+    }
+
+    .js .reveal.reveal-instant {
+        transition: none;
+    }
+
+    /* One keyboard indicator across every interactive element (WCAG 2.4.7). */
+    :focus-visible {
+        outline: 3px solid rgb(var(--color-link));
+        outline-offset: 3px;
+    }
+
+    /* Sections take focus after a glide so Tab continues from there. They are
+       not controls, so they show no ring. */
+    [tabindex='-1']:focus-visible {
+        outline: none;
+    }
+
+    .on-band :focus-visible {
+        outline-color: rgb(var(--color-band-fg));
+    }
+
+    /* The form is a light card inside the band, where a white ring would vanish. */
+    .on-band .card :focus-visible {
+        outline-color: rgb(var(--color-link));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        .js .reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+
+    .btn {
+        @apply inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-2.5
+               text-center text-base font-semibold transition-colors duration-200;
+    }
+
+    .btn-primary {
+        @apply btn bg-action text-action-ink hover:bg-action/85;
+    }
+
+    .btn-secondary {
+        @apply btn border border-field text-fg hover:border-fg;
+    }
+
+    .nav-link {
+        @apply whitespace-nowrap text-[15px] font-medium text-muted transition-colors duration-200 hover:text-fg;
+    }
+
+    .inline-link {
+        @apply font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2;
+    }
+
+    .card {
+        @apply rounded-xl border border-line bg-surface;
+        box-shadow: var(--shadow-card);
+    }
+
+    .field {
+        @apply w-full min-w-0 rounded-lg border border-field bg-surface px-3.5 py-2.5 text-base text-fg
+               transition-colors duration-200 hover:border-fg;
+        min-height: 46px;
+    }
+
+    /* Safari draws its own grey select otherwise. The arrow is a mid blue that
+       reads on both themes' field backgrounds. */
+    select.field {
+        appearance: none;
+        padding-right: 2.75rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b85a3' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+        background-position: right 0.75rem center;
+        background-repeat: no-repeat;
+        background-size: 1.25rem;
+    }
+
+    .field[aria-invalid='true'] {
+        @apply border-danger;
+    }
+
+    /* Radio inputs stay in the DOM for keyboard and screen-reader behaviour;
+       the visible label carries the focus ring for them. */
+    .choice:has(:focus-visible) {
+        outline: 3px solid rgb(var(--color-link));
+        outline-offset: 2px;
+    }
+}
+
+/* The opening animation (components/Intro.tsx). The roller and all four strips
+   share one duration, one easing and the same keyframe stops, which is what
+   keeps the paint edge exactly under the roller. Kept outside @layer, because
+   Tailwind drops layered classes it cannot find spelled out in a component. */
+.intro {
+    --stroke: 2s cubic-bezier(.45, .05, .55, .95) 0.15s both;
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: var(--intro-wall);
+    animation: intro-lift 0.65s cubic-bezier(.7, 0, .3, 1) 2.75s forwards;
+}
+
+.js:not(.intro-done) .intro {
+    display: block;
+}
+
+.intro.is-leaving {
+    animation: intro-lift 0.4s cubic-bezier(.7, 0, .3, 1) forwards;
+}
+
+.intro-strip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* A hair wider than its quarter, so no seam shows between strokes. */
+    width: calc(25% + 1px);
+    background: var(--intro-paint);
+    transform-origin: bottom;
+}
+
+.intro-strip-2,
+.intro-strip-4 {
+    transform-origin: top;
+}
+
+.intro-strip-1 { animation: intro-strip-1 var(--stroke); }
+.intro-strip-2 { animation: intro-strip-2 var(--stroke); }
+.intro-strip-3 { animation: intro-strip-3 var(--stroke); }
+.intro-strip-4 { animation: intro-strip-4 var(--stroke); }
+
+.intro-name {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 1.25rem;
+    text-align: center;
+    font-size: clamp(2.75rem, 10vw, 8.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: var(--intro-wall);
+}
+
+.intro-roller {
+    position: absolute;
+    left: 0;
+    top: -3.75vw;
+    width: 25%;
+    animation: intro-roller var(--stroke);
+}
+
+.intro-hint {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+    color: #0f2747;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js:not(.intro-done) .intro {
+        display: none;
+    }
+}
+
+@keyframes intro-strip-1 { 0% { transform: scaleY(0); } 22%, 100% { transform: scaleY(1); } }
+@keyframes intro-strip-2 { 0%, 26% { transform: scaleY(0); } 48%, 100% { transform: scaleY(1); } }
+@keyframes intro-strip-3 { 0%, 52% { transform: scaleY(0); } 74%, 100% { transform: scaleY(1); } }
+@keyframes intro-strip-4 { 0%, 78% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+
+@keyframes intro-roller {
+    0% { transform: translate(0, 100vh); }
+    22% { transform: translate(0, 0); }
+    26% { transform: translate(100%, 0); }
+    48% { transform: translate(100%, 100vh); }
+    52% { transform: translate(200%, 100vh); }
+    74% { transform: translate(200%, 0); }
+    78% { transform: translate(300%, 0); }
+    100% { transform: translate(300%, 110vh); }
+}
+
+/* Lifts away like a drop cloth. */
+@keyframes intro-lift {
+    to { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* Printing a page to keep or hand to a co-owner. Corrected at the token level,
+   so either theme comes out as dark ink on white paper. */
+@media print {
+    :root,
+    :root.dark,
+    :root.light {
+        --color-bg: 255 255 255;
+        --color-surface: 255 255 255;
+        --color-chip: 255 255 255;
+        --color-band: 255 255 255;
+        --color-fg: 17 17 17;
+        --color-link: 17 17 17;
+        --color-chip-fg: 17 17 17;
+        --color-band-fg: 17 17 17;
+        --color-muted: 70 70 70;
+        --color-chip-muted: 70 70 70;
+        --color-band-muted: 70 70 70;
+        --color-line: 190 190 190;
+        --color-band-line: 190 190 190;
+        --shadow-card: none;
+        color-scheme: light;
+    }
+
+    #intro,
+    header,
+    form,
+    fieldset,
+    .btn {
+        display: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .card,
+    li {
+        break-inside: avoid;
+    }
+}
+
+/* Forced colours replace author backgrounds, so shapes and states that came
+   only from a fill need a border or a system colour to survive. */
+@media (forced-colors: active) {
+    .btn {
+        border: 1px solid ButtonText;
+    }
+
+    .choice:has(:checked) {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+
+    .swatch,
+    .scene {
+        forced-color-adjust: none;
+    }
+}

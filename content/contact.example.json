@@ -1,0 +1,11 @@
+{
+    "header": "Tell us what needs painting",
+    "intro": "A few details help us give you a useful answer. We will get back to you to arrange a visit.",
+    "phone": "(808) 555-0100",
+    "email": "hello@dreamscenepainting.example",
+    "hours": "Monday to Friday, 8 am to 5 pm",
+    "linkLabel": "Get an estimate",
+    "submitLabel": "Send request",
+    "successMessage": "Request sent. We will be in touch to arrange a visit.",
+    "projectTypes": ["Exterior", "Interior", "Cabinets or trim", "Lānai, deck or fence", "Commercial or rental", "Something else"]
+}

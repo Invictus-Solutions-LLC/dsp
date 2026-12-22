@@ -1,0 +1,9 @@
+{
+    "location": "Serving homes and businesses across Oʻahu",
+    "headline": "House painting made for island weather",
+    "intro": "Salt air, hard sun and windward rain wear paint down fast. We wash, scrape, sand and prime properly first, so the color you choose keeps looking the way you pictured it.",
+    "ctas": [
+        { "label": "Request an estimate", "href": "#contact", "variant": "primary" },
+        { "label": "See our services", "href": "#services", "variant": "secondary" }
+    ]
+}

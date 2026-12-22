@@ -1,0 +1,12 @@
+{
+    "legend": "Try a color scheme on the house",
+    "ctaLabel": "Ask about these colors",
+    "note": "Ideas to start from. Screens shift color, so we test samples on your own walls before you decide.",
+    "schemes": [
+        { "id": "tradewind", "name": "Trade wind", "body": "#5B8FC0", "bodyName": "Channel blue", "trim": "#FFFFFF", "trimName": "Cloud white", "door": "#F0B43C", "doorName": "Mango" },
+        { "id": "plumeria", "name": "Plumeria", "body": "#F2D27A", "bodyName": "Soft yellow", "trim": "#FFFDF6", "trimName": "Petal white", "door": "#2F6B5B", "doorName": "Taro leaf" },
+        { "id": "lagoon", "name": "Lagoon", "body": "#6FB3A8", "bodyName": "Reef green", "trim": "#FBF8EF", "trimName": "Shell white", "door": "#D9523C", "doorName": "Hibiscus" },
+        { "id": "plantation", "name": "Plantation", "body": "#4F7358", "bodyName": "Plantation green", "trim": "#F3EBD6", "trimName": "Coconut cream", "door": "#8A3B2A", "doorName": "Red dirt" },
+        { "id": "sandbar", "name": "Sandbar", "body": "#D8C7A8", "bodyName": "Warm sand", "trim": "#FFFFFF", "trimName": "Foam white", "door": "#1F5F7A", "doorName": "Deep water" }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "header": "How a job goes",
+    "intro": "You know what is happening, and when, from the first visit to the last coat.",
+    "steps": [
+        { "title": "Walk through it", "text": "We visit, look closely at the surfaces and talk about what you want changed." },
+        { "title": "Get it in writing", "text": "You receive an estimate that lists the prep, the products, the coats and the price." },
+        { "title": "Prep and paint", "text": "We protect plants, floors and furniture, repair and prime, then paint. Rain days get rescheduled." },
+        { "title": "Check it together", "text": "We walk the job with you, touch up what you spot, clean up and leave labeled leftover paint." }
+    ]
+}

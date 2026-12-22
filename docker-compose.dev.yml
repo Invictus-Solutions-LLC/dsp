@@ -1,0 +1,22 @@
+services:
+  dsp:
+    image: invictus-solutions-llc/dsp:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: dsp
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+      - RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL:-onboarding@resend.dev}
+      - RESEND_TO_EMAIL=${RESEND_TO_EMAIL:-}
+    ports:
+      # Loopback by default, matching production: this stack holds a real
+      # RESEND_API_KEY. Set DEV_BIND=0.0.0.0 only to test from a phone.
+      - "${DEV_BIND:-127.0.0.1}:3000:3000"
+    volumes:
+      - ./src/:/app/src/
+      - ./public/:/app/public/
+      - ./content/:/app/content/

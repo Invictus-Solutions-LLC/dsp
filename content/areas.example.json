@@ -1,0 +1,12 @@
+{
+    "header": "Where we work",
+    "intro": "We are based on Oʻahu and paint all around the island.",
+    "regions": [
+        { "name": "Honolulu", "towns": ["Downtown", "Mānoa", "Kaimukī", "Kapahulu", "Kalihi", "Salt Lake"] },
+        { "name": "East Oʻahu", "towns": ["Kāhala", "ʻĀina Haina", "Niu Valley", "Hawaiʻi Kai"] },
+        { "name": "Windward", "towns": ["Waimānalo", "Kailua", "Kāneʻohe", "Kahaluʻu", "Lāʻie"] },
+        { "name": "North Shore", "towns": ["Kahuku", "Pūpūkea", "Haleʻiwa", "Waialua"] },
+        { "name": "Central", "towns": ["ʻAiea", "Pearl City", "Waipahu", "Mililani", "Wahiawā"] },
+        { "name": "Leeward", "towns": ["ʻEwa Beach", "Kapolei", "Nānākuli", "Waiʻanae", "Mākaha"] }
+    ]
+}
