@@ -8,6 +8,9 @@
     "scripts": {
         "dev": "next dev",
         "build": "next build",
+        "build:preview": "node scripts/build-preview.mjs",
+        "serve:preview": "node scripts/serve-preview.mjs",
+        "test:preview": "playwright test --config playwright.preview.config.ts",
         "serve:standalone": "node scripts/serve-standalone.mjs",
         "lint": "eslint .",
         "typecheck": "tsc --noEmit",

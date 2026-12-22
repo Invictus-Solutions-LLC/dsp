@@ -1,4 +1,5 @@
 import React from 'react';
+import { publicPath } from '@/lib/deployment';
 
 type Props = { children: React.ReactNode };
 type State = { failed: boolean };
@@ -43,9 +44,8 @@ class ErrorBoundary extends React.Component<Props, State> {
                     {/* Deliberately a plain anchor, not next/link: a client-side
                         navigation would keep the broken React tree alive. Only a
                         full document load actually recovers. */}
-                    {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                     <a
-                        href='/'
+                        href={publicPath('/')}
                         className='btn-primary mt-8'
                     >
                         Reload the page

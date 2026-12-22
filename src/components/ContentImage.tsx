@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { publicPath } from '@/lib/deployment';
 
 type Props = {
     src: string;
@@ -28,7 +29,7 @@ function ContentImage({ src, alt, width, height, className, sizes, priority }: P
         return (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-                src={src}
+                src={publicPath(src)}
                 alt={alt}
                 width={width}
                 height={height}
@@ -41,7 +42,7 @@ function ContentImage({ src, alt, width, height, className, sizes, priority }: P
 
     return (
         <Image
-            src={src}
+            src={publicPath(src)}
             alt={alt}
             width={width}
             height={height}

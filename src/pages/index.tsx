@@ -13,8 +13,10 @@ import {
     getSiteContent,
 } from '@/lib/content';
 import { buildBusinessSchema } from '@/lib/structuredData';
+import { IS_PREVIEW } from '@/lib/deployment';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import Intro from '@/components/Intro';
+import PreviewNotice from '@/components/PreviewNotice';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import PaintPicker from '@/components/PaintPicker';
@@ -67,6 +69,7 @@ export default function Home({ site, hero, palettes, services, climate, process,
                 <title>{site.title}</title>
                 <meta name='description' content={site.description} />
                 <link rel='canonical' href={site.url} />
+                {IS_PREVIEW && <meta name='robots' content='noindex' />}
                 <meta name='theme-color' content='#F1F5FA' media='(prefers-color-scheme: light)' />
                 <meta name='theme-color' content='#0A1728' media='(prefers-color-scheme: dark)' />
 
@@ -97,6 +100,7 @@ export default function Home({ site, hero, palettes, services, climate, process,
             </a>
 
             <div id='top' />
+            {IS_PREVIEW && <PreviewNotice />}
             <Header name={site.name} logo={site.logo} logoDark={site.logoDark} ctaLabel={contact.linkLabel} nav={nav} />
 
             <main id='main' tabIndex={-1} className='outline-none'>

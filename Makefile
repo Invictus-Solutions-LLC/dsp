@@ -13,7 +13,7 @@ IMAGE := ghcr.io/invictus-solutions-llc/dsp:latest
 
 .PHONY: help setup install content env \
         content-check dev dev-docker dev-docker-down \
-        verify lint typecheck test test-ci audit e2e \
+        verify lint typecheck test test-ci audit e2e preview preview-test \
         build image \
         deploy app-up app-down app-pull app-restart app-logs nginx-install \
         stack-up stack-down stack-pull stack-restart stack-logs \
@@ -79,6 +79,15 @@ audit: ## Fail on high/critical dependency advisories (matches CI)
 e2e: ## Browser checks: layout, a11y, estimate form, live security headers (~5 min)
 	$(YARN) playwright install chromium webkit
 	$(YARN) test:e2e
+
+##@ Preview (GitHub Pages)
+preview: ## Build the static draft and open it on http://127.0.0.1:3400/dsp/
+	$(YARN) build:preview
+	$(YARN) serve:preview
+
+preview-test: ## Build the static draft and run its browser tests
+	$(YARN) build:preview
+	$(YARN) test:preview
 
 ##@ Build
 build: ## Production build (local, no Docker)

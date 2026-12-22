@@ -114,6 +114,16 @@ use, the estimate form, security headers and rate limiting. CI runs everything o
 After changing the headline or the illustration, run the app and `yarn assets` to regenerate the
 sharing image.
 
+## Draft preview
+
+Every push to `main` also publishes a static draft to
+<https://invictus-solutions-llc.github.io/dsp/> for design feedback. It is saved from the real site,
+using the public `content/*.example.json` files, so never put private details in those. The form
+checks its fields but does not send, and search engines are asked not to list the page.
+
+To see it before pushing, run `make preview`. To retire it, delete
+`.github/workflows/preview.yml` and turn Pages off in the repository settings.
+
 ## Deploy
 
 Pushing to `main` builds and publishes `ghcr.io/invictus-solutions-llc/dsp`. See

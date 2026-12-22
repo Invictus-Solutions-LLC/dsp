@@ -1,5 +1,6 @@
 import React from 'react';
 import Head from 'next/head';
+import { publicPath } from '@/lib/deployment';
 
 type Props = { title: string; heading: string; text: string };
 
@@ -22,8 +23,7 @@ function ErrorPage({ title, heading, text }: Props) {
                 <p className='mt-4 max-w-[50ch] text-lg leading-relaxed text-muted'>{text}</p>
                 {/* A full load, not next/link: after a server error only a fresh
                     document reliably recovers. */}
-                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-                <a href='/' className='btn-primary mt-8 self-start'>Go to the homepage</a>
+                <a href={publicPath('/')} className='btn-primary mt-8 self-start'>Go to the homepage</a>
             </main>
         </>
     );

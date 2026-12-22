@@ -6,6 +6,8 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
     testDir: './e2e',
+    // The GitHub Pages preview has its own config and build.
+    testIgnore: 'preview/**',
     fullyParallel: true,
     workers: 2,
     forbidOnly: !!process.env.CI,

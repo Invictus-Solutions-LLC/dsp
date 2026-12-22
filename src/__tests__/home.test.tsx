@@ -115,6 +115,11 @@ it('shows the real logo as soon as content names one', () => {
     expect(screen.getAllByAltText(props.site.name)).toHaveLength(4);
 });
 
+it('shows no preview notice on the real site', () => {
+    render(<Home {...props} />);
+    expect(screen.queryByText(/Draft preview/)).not.toBeInTheDocument();
+});
+
 it('intro leaves on input and is retired when its exit ends', () => {
     render(<Home {...props} />);
     const intro = document.getElementById('intro')!;

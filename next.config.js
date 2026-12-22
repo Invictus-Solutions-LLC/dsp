@@ -1,7 +1,13 @@
 const { contentSecurityPolicy } = require('./config/csp');
 
+// Set only by scripts/build-preview.mjs, for the static GitHub Pages preview.
+const previewBasePath = process.env.PREVIEW_BASE_PATH || '';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    env: { NEXT_PUBLIC_BASE_PATH: previewBasePath },
+    // Pages has no server to resize images, so the preview links the originals.
+    ...(previewBasePath ? { basePath: previewBasePath, images: { unoptimized: true } } : {}),
     reactStrictMode: true,
     // Emits .next/standalone with only the files the server actually needs,
     // traced from the import graph. The alternative is shipping the whole

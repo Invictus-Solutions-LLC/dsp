@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import type { SubmitHandler } from 'react-hook-form';
 import Field from '@/components/Field';
 import { EMAIL_PATTERN, LIMITS } from '@/lib/estimate';
+import { IS_PREVIEW } from '@/lib/deployment';
 import type { EstimateInputs } from '@/lib/estimate';
 
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
@@ -31,6 +32,11 @@ function EstimateForm({ submitLabel, successMessage, projectTypes, colors }: Pro
     }, [colors, setValue]);
 
     const onSubmit: SubmitHandler<EstimateInputs> = async (inputs) => {
+        if (IS_PREVIEW) {
+            setStatus({ kind: 'success', message: 'This is a draft preview, so nothing was sent.' });
+            return;
+        }
+
         setStatus({ kind: 'sending', message: 'Sending your request…' });
         const controller = new AbortController();
         const timeout = setTimeout(() => { controller.abort(); }, SEND_TIMEOUT_MS);
